@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>暗棋對戰</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="shell game-shell" data-game-id="{{ game_id }}">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Room</p>
+        <h1 id="room-code">讀取中</h1>
+      </div>
+      <a class="link-button" href="{{ url_for('index') }}">回首頁</a>
+    </header>
+
+    <section class="status-grid">
+      <div>
+        <span>你的顏色</span>
+        <strong id="your-color">-</strong>
+      </div>
+      <div>
+        <span>目前回合</span>
+        <strong id="turn-label">-</strong>
+      </div>
+      <div>
+        <span>遊戲狀態</span>
+        <strong id="game-status">-</strong>
+      </div>
+    </section>
+
+    <section class="play-area">
+      <div>
+        <div id="board" class="board" aria-label="暗棋棋盤"></div>
+        <p id="hint" class="hint">選取棋子後可移動或吃棋；未翻開的棋可直接翻開。</p>
+        <p id="message" class="message" role="status"></p>
+      </div>
+
+      <aside class="moves-panel">
+        <h2>對戰紀錄</h2>
+        <ol id="moves"></ol>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    window.DARK_CHESS_API_BASE = "{{ request.script_root }}";
+  </script>
+  <script src="{{ url_for('static', filename='game.js') }}"></script>
+</body>
+</html>
